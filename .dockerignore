@@ -1,0 +1,10 @@
+target/
+!target/*.jar
+.idea/
+*.iml
+.DS_Store
+.git/
+.gitignore
+logs/
+data/
+*.log

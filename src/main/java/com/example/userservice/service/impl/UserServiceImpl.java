@@ -11,8 +11,8 @@ import com.example.userservice.mapper.UserMapper;
 import com.example.userservice.repository.BatchRepository;
 import com.example.userservice.repository.UserRepository;
 import com.example.userservice.service.UserService;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -25,15 +25,23 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
-@Slf4j
 @Transactional
 public class UserServiceImpl implements UserService {
+    
+    private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class);
     
     private final UserRepository userRepository;
     private final BatchRepository batchRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
+    
+    public UserServiceImpl(UserRepository userRepository, BatchRepository batchRepository, 
+                        UserMapper userMapper, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.batchRepository = batchRepository;
+        this.userMapper = userMapper;
+        this.passwordEncoder = passwordEncoder;
+    }
     
     @Override
     public UserResponse createUser(CreateUserRequest request, Long createdBy) {

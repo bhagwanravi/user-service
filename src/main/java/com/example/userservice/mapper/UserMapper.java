@@ -13,59 +13,61 @@ import java.util.stream.Collectors;
 public class UserMapper {
     
     public User toEntity(CreateUserRequest request) {
-        return User.builder()
-                .username(request.getUsername())
-                .email(request.getEmail())
-                .password(request.getPassword())
-                .firstName(request.getFirstName())
-                .lastName(request.getLastName())
-                .phoneNumber(request.getPhoneNumber())
-                .role(request.getRole())
-                .status(UserStatus.ACTIVE)
-                .academyId(request.getAcademyId())
-                .profileImageUrl(request.getProfileImageUrl())
-                .address(request.getAddress())
-                .emergencyContact(request.getEmergencyContact())
-                .emergencyPhone(request.getEmergencyPhone())
-                .build();
+        User user = new User();
+        user.setUsername(request.getUsername());
+        user.setEmail(request.getEmail());
+        user.setPassword(request.getPassword());
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
+        user.setPhoneNumber(request.getPhoneNumber());
+        user.setRole(request.getRole());
+        user.setStatus(UserStatus.ACTIVE);
+        user.setAcademyId(request.getAcademyId());
+        user.setProfileImageUrl(request.getProfileImageUrl());
+        user.setAddress(request.getAddress());
+        user.setEmergencyContact(request.getEmergencyContact());
+        user.setEmergencyPhone(request.getEmergencyPhone());
+        return user;
     }
     
     public UserResponse toResponse(User user) {
-        return UserResponse.builder()
-                .id(user.getId())
-                .username(user.getUsername())
-                .email(user.getEmail())
-                .firstName(user.getFirstName())
-                .lastName(user.getLastName())
-                .phoneNumber(user.getPhoneNumber())
-                .role(user.getRole())
-                .status(user.getStatus())
-                .academyId(user.getAcademyId())
-                .profileImageUrl(user.getProfileImageUrl())
-                .dateOfBirth(user.getDateOfBirth())
-                .address(user.getAddress())
-                .emergencyContact(user.getEmergencyContact())
-                .emergencyPhone(user.getEmergencyPhone())
-                .batches(user.getBatches().stream()
-                        .map(batch -> com.example.userservice.dto.response.BatchResponse.builder()
-                                .id(batch.getId())
-                                .name(batch.getName())
-                                .batchCode(batch.getBatchCode())
-                                .description(batch.getDescription())
-                                .academyId(batch.getAcademyId())
-                                .courseId(batch.getCourseId())
-                                .maxCapacity(batch.getMaxCapacity())
-                                .currentStrength(batch.getCurrentStrength())
-                                .startDate(batch.getStartDate())
-                                .endDate(batch.getEndDate())
-                                .status(batch.getStatus())
-                                .createdAt(batch.getCreatedAt())
-                                .updatedAt(batch.getUpdatedAt())
-                                .build())
-                        .collect(Collectors.toSet()))
-                .createdAt(user.getCreatedAt())
-                .updatedAt(user.getUpdatedAt())
-                .build();
+        UserResponse response = new UserResponse();
+        response.setId(user.getId());
+        response.setUsername(user.getUsername());
+        response.setEmail(user.getEmail());
+        response.setFirstName(user.getFirstName());
+        response.setLastName(user.getLastName());
+        response.setPhoneNumber(user.getPhoneNumber());
+        response.setRole(user.getRole());
+        response.setStatus(user.getStatus());
+        response.setAcademyId(user.getAcademyId());
+        response.setProfileImageUrl(user.getProfileImageUrl());
+        response.setDateOfBirth(user.getDateOfBirth());
+        response.setAddress(user.getAddress());
+        response.setEmergencyContact(user.getEmergencyContact());
+        response.setEmergencyPhone(user.getEmergencyPhone());
+        response.setBatches(user.getBatches().stream()
+                .map(batch -> {
+                    com.example.userservice.dto.response.BatchResponse batchResponse = new com.example.userservice.dto.response.BatchResponse();
+                    batchResponse.setId(batch.getId());
+                    batchResponse.setName(batch.getName());
+                    batchResponse.setBatchCode(batch.getBatchCode());
+                    batchResponse.setDescription(batch.getDescription());
+                    batchResponse.setAcademyId(batch.getAcademyId());
+                    batchResponse.setCourseId(batch.getCourseId());
+                    batchResponse.setMaxCapacity(batch.getMaxCapacity());
+                    batchResponse.setCurrentStrength(batch.getCurrentStrength());
+                    batchResponse.setStartDate(batch.getStartDate());
+                    batchResponse.setEndDate(batch.getEndDate());
+                    batchResponse.setStatus(batch.getStatus());
+                    batchResponse.setCreatedAt(batch.getCreatedAt());
+                    batchResponse.setUpdatedAt(batch.getUpdatedAt());
+                    return batchResponse;
+                })
+                .collect(Collectors.toSet()));
+        response.setCreatedAt(user.getCreatedAt());
+        response.setUpdatedAt(user.getUpdatedAt());
+        return response;
     }
     
     public void updateEntity(User user, UpdateUserRequest request) {
