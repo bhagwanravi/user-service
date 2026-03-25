@@ -9,33 +9,33 @@ import org.springframework.stereotype.Component;
 public class BatchMapper {
     
     public Batch toEntity(CreateBatchRequest request) {
-        return Batch.builder()
-                .name(request.getName())
-                .batchCode(request.getBatchCode())
-                .description(request.getDescription())
-                .academyId(request.getAcademyId())
-                .courseId(request.getCourseId())
-                .maxCapacity(request.getMaxCapacity())
-                .currentStrength(0)
-                .status(request.getStatus() != null ? request.getStatus() : "ACTIVE")
-                .build();
+        Batch batch = new Batch();
+        batch.setName(request.getName());
+        batch.setBatchCode(request.getBatchCode());
+        batch.setDescription(request.getDescription());
+        batch.setAcademyId(request.getAcademyId());
+        batch.setCourseId(request.getCourseId());
+        batch.setMaxCapacity(request.getMaxCapacity());
+        batch.setCurrentStrength(0);
+        batch.setStatus(request.getStatus() != null ? request.getStatus() : "ACTIVE");
+        return batch;
     }
     
     public BatchResponse toResponse(Batch batch) {
-        return BatchResponse.builder()
-                .id(batch.getId())
-                .name(batch.getName())
-                .batchCode(batch.getBatchCode())
-                .description(batch.getDescription())
-                .academyId(batch.getAcademyId())
-                .courseId(batch.getCourseId())
-                .maxCapacity(batch.getMaxCapacity())
-                .currentStrength(batch.getCurrentStrength())
-                .startDate(batch.getStartDate())
-                .endDate(batch.getEndDate())
-                .status(batch.getStatus())
-                .createdAt(batch.getCreatedAt())
-                .updatedAt(batch.getUpdatedAt())
-                .build();
+        BatchResponse response = new BatchResponse();
+        response.setId(batch.getId());
+        response.setName(batch.getName());
+        response.setBatchCode(batch.getBatchCode());
+        response.setDescription(batch.getDescription());
+        response.setAcademyId(batch.getAcademyId());
+        response.setCourseId(batch.getCourseId());
+        response.setMaxCapacity(batch.getMaxCapacity());
+        response.setCurrentStrength(batch.getCurrentStrength());
+        response.setStartDate(batch.getStartDate());
+        response.setEndDate(batch.getEndDate());
+        response.setStatus(batch.getStatus());
+        response.setCreatedAt(batch.getCreatedAt());
+        response.setUpdatedAt(batch.getUpdatedAt());
+        return response;
     }
 }

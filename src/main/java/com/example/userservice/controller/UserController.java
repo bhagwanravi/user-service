@@ -7,8 +7,8 @@ import com.example.userservice.entity.UserRole;
 import com.example.userservice.entity.UserStatus;
 import com.example.userservice.service.UserService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -22,11 +22,15 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
-@RequiredArgsConstructor
-@Slf4j
 public class UserController {
     
+    private static final Logger log = LoggerFactory.getLogger(UserController.class);
+    
     private final UserService userService;
+    
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
     
     @PostMapping
     @PreAuthorize("hasRole('ADMIN') or hasAuthority('USER_CREATE')")

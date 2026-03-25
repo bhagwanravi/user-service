@@ -1,7 +1,4 @@
 spring:
-  profiles:
-    active: test
-  
   datasource:
     url: jdbc:h2:mem:testdb
     driver-class-name: org.h2.Driver
@@ -17,6 +14,9 @@ spring:
         dialect: org.hibernate.dialect.H2Dialect
         format_sql: true
   
+  flyway:
+    enabled: false
+  
   h2:
     console:
       enabled: true
@@ -24,13 +24,18 @@ spring:
 eureka:
   client:
     enabled: false
+    register-with-eureka: false
+    fetch-registry: false
 
 kafka:
   bootstrap-servers: localhost:9092
   consumer:
     auto-offset-reset: earliest
-    group-id: test-group
+    group-id: user-service-test-group
 
 logging:
   level:
     com.example.userservice: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

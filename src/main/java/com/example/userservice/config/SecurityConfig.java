@@ -26,6 +26,11 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/actuator/**").permitAll()
                 .requestMatchers("/eureka/**").permitAll()
+                .requestMatchers("/", "/health", "/error", "/favicon.ico").permitAll()
+                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                .requestMatchers("/swagger-ui.html", "/swagger-ui/index.html").permitAll()
+                .requestMatchers("/webjars/**").permitAll()
+                .requestMatchers("/**/*.css", "/**/*.js", "/**/*.png", "/**/*.jpg", "/**/*.gif", "/**/*.ico").permitAll()
                 .anyRequest().authenticated()
             );
         
